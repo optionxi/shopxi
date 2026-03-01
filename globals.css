@@ -1,0 +1,104 @@
+
+@layer base {
+  :root {
+    --bg: 252 252 251;
+    --surface: 255 255 255;
+    --surface-2: 246 246 244;
+    --border: 228 228 225;
+    --text: 18 18 16;
+    --text-muted: 120 118 112;
+    --accent: 99 102 241;
+    --accent-hover: 79 82 221;
+    --accent-subtle: 238 239 255;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-lg: 0 10px 40px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  .dark {
+    --bg: 10 10 11;
+    --surface: 18 18 20;
+    --surface-2: 26 26 28;
+    --border: 38 38 42;
+    --text: 240 240 238;
+    --text-muted: 140 138 132;
+    --accent: 129 140 248;
+    --accent-hover: 149 160 255;
+    --accent-subtle: 30 31 52;
+    --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 1px 2px rgba(0,0,0,0.2);
+    --shadow-lg: 0 10px 40px rgba(0,0,0,0.4), 0 2px 8px rgba(0,0,0,0.2);
+  }
+}
+
+/* ─── Semantic utility classes ───────────────────────────────────────────────
+   Use these instead of inline style={{ background: "rgb(var(--surface))" }}.
+   Because these are real CSS classes, they react to .dark on <html>
+   automatically — no React re-render needed.
+────────────────────────────────────────────────────────────────────────────── */
+
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--text));
+  font-family: 'DM Sans', sans-serif;
+}
+
+.bg-app        { background-color: rgb(var(--bg)); }
+.bg-surface    { background-color: rgb(var(--surface)); }
+.bg-surface-2  { background-color: rgb(var(--surface-2)); }
+.bg-accent     { background-color: rgb(var(--accent)); }
+.bg-accent-subtle { background-color: rgb(var(--accent-subtle)); }
+
+.text-app      { color: rgb(var(--text)); }
+.text-muted    { color: rgb(var(--text-muted)); }
+.text-accent   { color: rgb(var(--accent)); }
+
+.border-app    { border-color: rgb(var(--border)); }
+.border-accent { border-color: rgb(var(--accent)); }
+
+.divide-app > * + * { border-color: rgb(var(--border)); }
+
+/* Card / surface borders */
+.card {
+  background-color: rgb(var(--surface));
+  border: 1px solid rgb(var(--border));
+}
+.card-2 {
+  background-color: rgb(var(--surface-2));
+  border: 1px solid rgb(var(--border));
+}
+
+/* Shadow helpers */
+.shadow-app    { box-shadow: var(--shadow); }
+.shadow-app-lg { box-shadow: var(--shadow-lg); }
+
+/* Nav item active state */
+.nav-active {
+  background-color: rgb(var(--accent-subtle));
+  color: rgb(var(--accent));
+  font-weight: 500;
+}
+.nav-inactive {
+  color: rgb(var(--text-muted));
+}
+.nav-inactive:hover {
+  background-color: rgb(var(--surface-2));
+}
+
+/* Status indicators */
+.status-ok    { background-color: rgb(var(--accent-subtle)); border-color: rgb(var(--accent)); }
+.status-error { background-color: rgb(var(--surface));       border-color: rgb(var(--border)); }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.animate-fade-up { animation: fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-fade-in { animation: fade-in 0.4s ease both; }
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
